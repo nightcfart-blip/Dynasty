@@ -1,1 +1,294 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#211418">
+
+    <title>Lineage — Dynasty Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<div id="app">
+
+    <!-- MAIN MENU -->
+    <section id="screen-home" class="screen active">
+
+        <div class="menu-ornament">✧</div>
+
+        <main class="main-menu">
+
+            <div class="brand">
+                <div class="brand-symbol">♔</div>
+                <div class="eyebrow">A Dynasty Simulator</div>
+                <h1>Lineage</h1>
+                <div class="ornamental-divider"><span>◆</span></div>
+                <p>Every dynasty begins with a name.</p>
+            </div>
+
+            <nav class="menu-buttons">
+                <button class="button primary" data-action="play">
+                    Enter the Chronicle
+                </button>
+
+                <button class="button" data-action="database">
+                    Database
+                </button>
+
+                <div class="button-row">
+                    <button class="button" data-action="import">
+                        Import
+                    </button>
+
+                    <button class="button" data-action="export">
+                        Export
+                    </button>
+                </div>
+            </nav>
+
+        </main>
+
+        <footer class="version">
+            LINEAGE · VERSION 0.1.0
+        </footer>
+
+    </section>
+
+
+    <!-- SAVE SLOTS -->
+    <section id="screen-saves" class="screen">
+
+        <header class="screen-header">
+            <button class="button subtle" data-action="home">
+                ← Return
+            </button>
+
+            <div class="eyebrow">The Chronicles</div>
+
+            <span class="header-spacer"></span>
+        </header>
+
+        <main class="save-content">
+
+            <div class="section-heading">
+                <h2>Your Dynasties</h2>
+                <p>Three histories waiting to be written.</p>
+            </div>
+
+            <div id="save-slots" class="save-grid"></div>
+
+        </main>
+
+    </section>
+
+
+    <!-- DATABASE -->
+    <section id="screen-database" class="screen">
+
+        <header class="screen-header">
+
+            <button class="button subtle" data-action="home">
+                ← Return
+            </button>
+
+            <div class="eyebrow">The Archives</div>
+
+            <span class="header-spacer"></span>
+
+        </header>
+
+        <main class="database-layout">
+
+            <aside class="database-sidebar">
+
+                <div class="sidebar-heading">Collections</div>
+
+                <nav id="database-categories"></nav>
+
+            </aside>
+
+            <section class="database-content">
+
+                <div class="database-heading">
+
+                    <div>
+                        <div class="eyebrow">Reference Library</div>
+                        <h2 id="database-title">Species</h2>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="database-search"
+                        placeholder="Search the archives..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <p id="database-description"></p>
+
+                <div id="database-entries" class="database-entries"></div>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+    <!-- DYNASTY CREATION -->
+    <section id="screen-creation" class="screen">
+
+        <header class="screen-header">
+
+            <button class="button subtle" data-action="cancel-creation">
+                ← Chronicles
+            </button>
+
+            <div class="eyebrow">A New Beginning</div>
+
+            <span class="header-spacer"></span>
+
+        </header>
+
+        <main class="creation-layout">
+
+            <div id="creation-progress" class="creation-progress"></div>
+
+            <div class="creation-panel">
+
+                <div id="creation-content" class="creation-content"></div>
+
+                <footer class="creation-footer">
+
+                    <button id="creation-back" class="button">
+                        Back
+                    </button>
+
+                    <button id="creation-next" class="button primary">
+                        Continue
+                    </button>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- GAME -->
+    <section id="screen-game" class="screen">
+
+        <div id="tree-viewport" class="tree-viewport">
+
+            <div id="tree-world" class="tree-world">
+
+                <svg
+                    id="tree-connections"
+                    class="tree-connections"
+                    xmlns="http://www.w3.org/2000/svg"
+                ></svg>
+
+                <div id="tree-characters"></div>
+
+            </div>
+
+        </div>
+
+        <div class="game-top-left">
+
+            <button
+                class="icon-button"
+                data-action="game-menu"
+                title="Game menu"
+                aria-label="Game menu"
+            >☰</button>
+
+        </div>
+
+        <div class="game-top-right">
+
+            <div id="save-indicator" class="save-indicator">
+                <span></span> Saved
+            </div>
+
+        </div>
+
+        <div class="zoom-controls">
+
+            <button
+                class="icon-button"
+                data-action="zoom-in"
+                aria-label="Zoom in"
+            >+</button>
+
+            <button
+                class="icon-button"
+                data-action="zoom-out"
+                aria-label="Zoom out"
+            >−</button>
+
+            <button
+                class="icon-button"
+                data-action="center-tree"
+                title="Center tree"
+                aria-label="Center tree"
+            >◎</button>
+
+            <div id="zoom-label">100%</div>
+
+        </div>
+
+        <!-- Reserved for future gameplay systems -->
+        <footer id="game-toolbar" class="game-toolbar">
+            <div class="toolbar-ornament">◆</div>
+        </footer>
+
+    </section>
+
+</div>
+
+
+<!-- REUSABLE MODAL -->
+<dialog id="modal" class="modal">
+
+    <div class="modal-header">
+
+        <h2 id="modal-title"></h2>
+
+        <button
+            id="modal-close"
+            class="icon-button"
+            aria-label="Close"
+        >×</button>
+
+    </div>
+
+    <div id="modal-content" class="modal-content"></div>
+
+    <div id="modal-actions" class="modal-actions"></div>
+
+</dialog>
+
+
+<!-- NOTIFICATIONS -->
+<div id="toast" class="toast" role="status"></div>
+
+
+<!-- FILE IMPORT -->
+<input
+    type="file"
+    id="import-file"
+    accept=".json,application/json"
+    hidden
+>
+
+</body>
+</html>
